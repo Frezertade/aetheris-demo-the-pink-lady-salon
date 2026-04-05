@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Pink Lady Salon — Modern Website by Aetheris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#ec4899;--primary-dark:#be185d;--accent:#f472b6;--bg:#050510;--bg2:#0a0a1a;--bg3:#111128;--text:#e0e0e0;--text-dim:#888;--glass:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.06)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Animated gradient background */
+.hero-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;overflow:hidden}
+.hero-bg::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(99,102,241,0.08) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(168,85,247,0.06) 0%,transparent 50%),radial-gradient(circle at 50% 50%,rgba(139,92,246,0.04) 0%,transparent 70%);animation:bgFloat 20s ease-in-out infinite}
+@keyframes bgFloat{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-2%,2%) rotate(1deg)}}
+
+/* Grid pattern overlay */
+.grid-overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px}
+
+/* Navigation */
+nav{position:fixed;top:0;width:100%;z-index:100;backdrop-filter:blur(20px);background:rgba(5,5,16,0.8);border-bottom:1px solid var(--border);transition:all 0.3s}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;max-width:1200px;margin:0 auto}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:white}
+.nav-cta{background:linear-gradient(135deg,var(--primary),var(--accent));color:white;border:none;padding:10px 24px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;text-decoration:none}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(99,102,241,0.4)}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;position:relative}
+.hero-content{max-width:700px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--border);padding:8px 16px;border-radius:40px;font-size:13px;color:var(--accent);margin-bottom:24px;backdrop-filter:blur(10px)}
+.hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.05;margin-bottom:24px;background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,0.7) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 span{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:18px;color:var(--text-dim);line-height:1.7;margin-bottom:40px;max-width:560px}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:white;border:none;padding:16px 32px;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(99,102,241,0.4)}
+.btn-secondary{background:var(--glass);color:white;border:1px solid var(--border);padding:16px 32px;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(10px)}
+.btn-secondary:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15)}
+
+/* Hero visual */
+.hero-visual{position:absolute;right:-5%;top:50%;transform:translateY(-50%);width:500px;height:500px;opacity:0.6}
+.hero-visual .gear{position:absolute;border:2px solid var(--border);border-radius:50%;animation:spin 20s linear infinite}
+.gear-1{width:300px;height:300px;top:50px;left:50px}
+.gear-2{width:200px;height:200px;top:100px;left:120px;animation-direction:reverse!important;animation-duration:15s!important}
+.gear-3{width:400px;height:400px;top:0;left:0;animation-duration:30s!important}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.gear::after{content:'';position:absolute;top:50%;left:50%;width:10px;height:10px;background:var(--primary);border-radius:50%;transform:translate(-50%,-50%)}
+
+/* Stats bar */
+.stats-bar{padding:40px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat-item h3{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-item p{color:var(--text-dim);font-size:14px;margin-top:4px}
+
+/* Services */
+.section{padding:100px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px}
+.section-label::before{content:'';width:24px;height:2px;background:var(--accent)}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4vw,48px);font-weight:700;margin-bottom:16px;color:white}
+.section-desc{color:var(--text-dim);font-size:16px;max-width:560px;line-height:1.7;margin-bottom:60px}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.service-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:32px;transition:all 0.4s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--primary),var(--accent),transparent);opacity:0;transition:opacity 0.4s}
+.service-card:hover{transform:translateY(-4px);border-color:rgba(99,102,241,0.3);background:rgba(255,255,255,0.05)}
+.service-card:hover::before{opacity:1}
+.service-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+.service-card h3{font-size:20px;font-weight:600;margin-bottom:12px;color:white}
+.service-card p{color:var(--text-dim);font-size:14px;line-height:1.7}
+
+/* Image showcase */
+.showcase{padding:100px 0;position:relative}
+.showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
+.showcase-card{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:16/10;background:var(--bg3);border:1px solid var(--border)}
+.showcase-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+.showcase-card:hover img{transform:scale(1.05)}
+.showcase-card .overlay{position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,0.8))}
+.showcase-card .overlay h3{font-size:18px;font-weight:600;color:white}
+.showcase-card .overlay p{font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px}
+
+/* Testimonials */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.testimonial-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:32px;position:relative}
+.testimonial-card::before{content:'"';position:absolute;top:16px;right:24px;font-size:60px;color:var(--primary);opacity:0.2;font-family:serif}
+.testimonial-card .stars{color:#f59e0b;font-size:16px;margin-bottom:16px}
+.testimonial-card p{font-size:15px;line-height:1.7;color:var(--text);margin-bottom:20px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.testimonial-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:white}
+.testimonial-name{font-weight:600;font-size:14px;color:white}
+.testimonial-role{font-size:12px;color:var(--text-dim)}
+
+/* CTA Section */
+.cta-section{padding:100px 0;text-align:center;position:relative}
+.cta-box{background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(168,85,247,0.1));border:1px solid rgba(99,102,241,0.2);border-radius:24px;padding:80px 40px;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,0.15),transparent);pointer-events:none}
+.cta-box h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:16px;color:white}
+.cta-box p{color:var(--text-dim);font-size:17px;margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand h3{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;margin-bottom:12px;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.footer-brand p{color:var(--text-dim);font-size:14px;line-height:1.7}
+.footer-col h4{font-size:14px;font-weight:600;color:white;margin-bottom:16px}
+.footer-col a{display:block;color:var(--text-dim);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color 0.3s}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-dim)}
+.footer-bottom a{color:var(--accent);text-decoration:none}
+
+/* Floating elements */
+.float-element{position:absolute;border-radius:50%;opacity:0.03;pointer-events:none}
+.float-1{width:600px;height:600px;background:var(--primary);top:-200px;right:-200px;filter:blur(80px)}
+.float-2{width:400px;height:400px;background:var(--accent);bottom:-100px;left:-100px;filter:blur(60px)}
+
+/* Responsive */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid,.testimonials-grid{grid-template-columns:1fr}
+  .showcase-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-visual{display:none}
+  .hero-buttons{flex-direction:column}
+}
+
+/* Animations */
+.fade-in{opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
+.fade-in.visible{opacity:1;transform:none}
+
+/* AI Chat Widget */
+.chat-widget{position:fixed;bottom:24px;right:24px;z-index:1000}
+.chat-btn{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(99,102,241,0.4);transition:transform 0.3s}
+.chat-btn:hover{transform:scale(1.1)}
+.chat-btn svg{width:28px;height:28px;fill:white}
+.chat-bubble{position:absolute;bottom:70px;right:0;background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:16px;width:260px;font-size:14px;color:var(--text);box-shadow:0 8px 30px rgba(0,0,0,0.3);animation:bubbleIn 0.4s ease}
+.chat-bubble::after{content:'';position:absolute;bottom:-8px;right:24px;width:16px;height:16px;background:var(--bg3);border-right:1px solid var(--border);border-bottom:1px solid var(--border);transform:rotate(45deg)}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="hero-bg"></div>
+<div class="grid-overlay"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">The Pink Lady Salon</div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Our Work</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:(717) 917-4711" class="nav-cta">(717) 917-4711</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">Premier Beauty Destination</div>
+      <h1>Elevate Your<br><span>Beauty Experience</span></h1>
+      <p>Discover a new level of self-care with our expert stylists and luxurious treatments. Where beauty meets artistry.</p>
+      <div class="hero-buttons">
+        <a href="tel:(717) 917-4711" class="btn-primary">Get Free Estimate →</a>
+        <a href="#services" class="btn-secondary">Our Services</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="gear gear-3"></div>
+    <div class="gear gear-1"></div>
+    <div class="gear gear-2"></div>
+  </div>
+  <div class="float-element float-1"></div>
+</section>
+
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item fade-in"><h3>10+</h3><p>Years Experience</p></div>
+      <div class="stat-item fade-in"><h3>5,000+</h3><p>Happy Clients</p></div>
+      <div class="stat-item fade-in"><h3>15+</h3><p>Expert Stylists</p></div>
+      <div class="stat-item fade-in"><h3>4.9★</h3><p>Google Rating</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Professional Salon Services</h2>
+    <p class="section-desc">Full-service beauty salon offering hair, nails, skin care, and spa treatments in a luxurious setting.</p>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">💇</div>
+        <h3>Hair Styling</h3>
+        <p>Cuts, coloring, highlights, balayage, and trending styles for all hair types.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">💅</div>
+        <h3>Nail Services</h3>
+        <p>Manicures, pedicures, gel, acrylics, and nail art by skilled technicians.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">✨</div>
+        <h3>Skin Care</h3>
+        <p>Facials, peels, microdermabrasion, and customized skin treatments.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">💆</div>
+        <h3>Spa Treatments</h3>
+        <p>Relaxing massages, body wraps, and rejuvenating spa packages.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">👰</div>
+        <h3>Bridal Services</h3>
+        <p>Complete bridal packages for hair, makeup, and nails for your special day.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🎨</div>
+        <h3>Color Services</h3>
+        <p>Expert color correction, balayage, ombre, and fashion colors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase" id="work">
+  <div class="container">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">Recent Projects</h2>
+    <p class="section-desc">A glimpse into the quality and precision we bring to every job.</p>
+    <div class="showcase-grid">
+      <div class="showcase-card fade-in">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=500&fit=crop&auto=format" alt="Project 1" loading="lazy">
+        <div class="overlay"><h3>Bridal Hair & Makeup</h3><p>Full bridal party styling</p></div>
+      </div>
+      <div class="showcase-card fade-in">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&h=500&fit=crop&auto=format" alt="Project 2" loading="lazy">
+        <div class="overlay"><h3>Color Transformation</h3><p>Balayage & dimensional color</p></div>
+      </div>
+      <div class="showcase-card fade-in">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&h=500&fit=crop&auto=format" alt="Project 3" loading="lazy">
+        <div class="overlay"><h3>Spa Day Package</h3><p>Full relaxation experience</p></div>
+      </div>
+      <div class="showcase-card fade-in">
+        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&h=500&fit=crop&auto=format" alt="Project 4" loading="lazy">
+        <div class="overlay"><h3>Nail Art Collection</h3><p>Custom designs & trends</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="float-element float-2"></div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-desc">Real feedback from real customers who trust us with their salon needs.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Best salon experience ever! My stylist understood exactly what I wanted."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div><div class="testimonial-name">Amanda Rose</div><div class="testimonial-role">Regular Client</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"The bridal package was perfect. My whole party looked absolutely stunning."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">K</div>
+          <div><div class="testimonial-name">Katie Brooks</div><div class="testimonial-role">Bride</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"I have been coming here for 3 years and never been disappointed. True professionals."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div><div class="testimonial-name">Maria Santos</div><div class="testimonial-role">Regular Client</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Ready to Get Started?</h2>
+      <p>Contact us today for a free estimate. No obligation, no pressure — just honest advice from local experts.</p>
+      <div class="cta-buttons">
+        <a href="tel:(717) 917-4711" class="btn-primary">📞 Call (717) 917-4711</a>
+        <a href="mailto:thepinklady@blackcombbarbers.com" class="btn-secondary">✉️ Email Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>The Pink Lady Salon</h3>
+        <p>Your premier beauty destination for hair, nails, skin care, and relaxation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Hair Styling</a>
+        <a href="#services">Nail Services</a>
+        <a href="#services">Skin Care</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#work">Our Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:(717) 917-4711">(717) 917-4711</a>
+        <a href="mailto:thepinklady@blackcombbarbers.com">thepinklady@blackcombbarbers.com</a>
+        <a>Lancaster, PA</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 The Pink Lady Salon. All rights reserved.</span>
+      <span>Website by <a href="https://aetherisinnovations.com" target="_blank">Aetheris Innovations</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="chat-widget">
+  <div class="chat-bubble" id="chatBubble">
+    👋 Hi! Need help? I'm an AI assistant for The Pink Lady Salon. Ask me anything!
+  </div>
+  <button class="chat-btn" onclick="document.getElementById('chatBubble').style.display = document.getElementById('chatBubble').style.display === 'none' ? 'block' : 'none'">
+    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+  </button>
+</div>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Auto-hide chat bubble after 8s
+setTimeout(() => { document.getElementById('chatBubble').style.display = 'none'; }, 8000);
+</script>
+
+<!-- Demo banner -->
+<div style="position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,var(--primary),var(--accent));padding:10px;text-align:center;font-size:13px;font-weight:600;color:white;">
+  🎨 This is a FREE demo built by <a href="https://aetherisinnovations.com" style="color:white;text-decoration:underline">Aetheris Innovations</a> — Logo, images, content &amp; domain fully customizable • <a href="https://calendly.com/frezertade" style="color:white;text-decoration:underline">Book a free call</a>
+</div>
+
+</body>
+</html>
